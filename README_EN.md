@@ -11,7 +11,10 @@ English | [简体中文](./README.md)
 - STM32U073CBT6, Cortex-M0+, 56 MHz core clock
 - 128 KB Flash, 40 KB RAM
 
-### LED & Button
+### Clock
+- Projects run from the **MSI at 48 MHz** (`MSIRANGE_11`, no PLL); the board carries an 8 MHz HSE crystal that the projects do not enable (`HSE_VALUE = 8000000`)
+
+### Buttons & LEDs
 - User LED ×1 (blue, PA0)
 - User button ×1 (USER_KEY, PC13)
 
@@ -37,22 +40,15 @@ English | [简体中文](./README.md)
 
 | Path | Description |
 |------|------|
-| `HDK/` | Hardware Development Kit |
-| `HDK/U0C_LITE-Schematic.pdf` | Board schematic |
+| `SDK/` | Software Development Kit |
+| `SDK/Examples/` | Peripheral driver examples (16 peripheral categories, 28 standalone peripheral driver examples) |
+| `SDK/Applications/` | Standalone applications (LED / SPI_FLASH / SPI_LCD_1.47inch) |
+| `SDK/hello_world/` | USART1 serial transmit/receive (printf retarget + interrupt echo + RGB LED heartbeat) |
+| `HDK/` | Hardware Development Kit (schematic / pin map / Altium libraries) |
 | `HDK/U0C_LITE-PinMap.md` | Board-level pin map |
-| `HDK/Altium-Designer-Libraries/U0C_LITE.PcbLib` | Altium Designer PCB footprint library |
-| `HDK/Altium-Designer-Libraries/U0C_LITE.SchLib` | Altium Designer schematic symbol library |
-| `HDK/Assembly-Drawing/` | Assembly drawing (Assembly-Top / Assembly-Bottom) |
-| `HDK/Mechanical/` | Mechanical dimension drawings |
-| `SDK/Examples/` | Official example library (adapted to U0C_LITE, 28 projects) |
-| `SDK/LED/` | Standalone project: LED reference |
-| `SDK/SPI_LCD_1.47inch/` | Standalone project: 1.47" SPI LCD (ST7789) |
-| `SDK/SPI_FLASH/` | Standalone project: SPI flash read/write (W25Q + SFUD driver, SPI2) |
-| `STM32_CubeMX_Keil_快速上手.md` | CubeMX/Keil quick-start guide (Chinese) |
-| `README.md` | This document (Simplified Chinese) |
-| `README_EN.md` | English version of this document |
+| `README.md` / `README_EN.md` | This document (Chinese / English) |
 
-## 4. Examples Library (28 in total)
+## 4. Examples Library (16 categories / 28 standalone peripheral driver examples)
 
 | Category | Example |
 |------|----------|
@@ -60,7 +56,7 @@ English | [简体中文](./README.md)
 | ADC | ADC_SingleConversion_TriggerTimer_DMA |
 | COMP | COMP_CompareGpioVsVrefInt_IT |
 | COMP | COMP_CompareGpioVsVrefInt_OutputGpio |
-| CORTEXM | CORTEXM_SysTick |
+| CORTEX | CORTEXM_SysTick |
 | CRC | CRC_Example |
 | DAC | DAC_SignalsGeneration |
 | DMA | DMA_FLASHToRAM |
@@ -85,4 +81,15 @@ English | [简体中文](./README.md)
 | UART | UART_AutoBaudrate_Detection |
 | UART | UART_HyperTerminal_IT |
 
-> Category count: ADC(2), COMP(2), CORTEXM(1), CRC(1), DAC(1), DMA(1), FLASH(1), GPIO(2), I2C(1), IWDG(1), PWR(3), RCC(2), RNG(1), RTC(1), TIM(4), UART(4)
+> Category stats: ADC(2), COMP(2), CORTEX(1), CRC(1), DAC(1), DMA(1), FLASH(1), GPIO(2), I2C(1), IWDG(1), PWR(3), RCC(2), RNG(1), RTC(1), TIM(4), UART(4)
+
+## 5. Standalone Projects (4 in total)
+
+| Project | Description | Count |
+|------|------|:---:|
+| `SDK/hello_world/` | USART1 serial transmit/receive (printf retarget + interrupt echo + RGB LED heartbeat) | 1 |
+| `SDK/Applications/LED/` | Standalone project: LED reference | 1 |
+| `SDK/Applications/SPI_FLASH/` | Standalone project: SPI flash read/write (W25Q + SFUD driver, SPI2) | 1 |
+| `SDK/Applications/SPI_LCD_1.47inch/` | Standalone project: 1.47" SPI LCD (ST7789) | 1 |
+
+> Total projects: Examples **28** + standalone **4** = **32**

@@ -11,7 +11,10 @@
 - STM32U073CBT6，Cortex-M0+，56MHz 主频
 - 128K Bytes Flash，40K Bytes RAM
 
-### LED & 按键
+### 时钟
+- 工程默认 **MSI 48 MHz**（`MSIRANGE_11`，无 PLL）；板载 8 MHz HSE 晶振 ×1，工程未使能 HSE（`HSE_VALUE = 8000000`）
+
+### 按键 & LED
 - 用户 LED ×1（蓝色，PA0）
 - 用户按键 ×1（USER_KEY，PC13）
 
@@ -37,22 +40,15 @@
 
 | 路径 | 说明 |
 |------|------|
-| `HDK/` | 硬件开发套件（Hardware Development Kit） |
-| `HDK/U0C_LITE-Schematic.pdf` | 核心板原理图 |
-| `HDK/U0C_LITE-PinMap.md` | 板级引脚映射 |
-| `HDK/Altium-Designer-Libraries/U0C_LITE.PcbLib` | Altium Designer PCB 封装库 |
-| `HDK/Altium-Designer-Libraries/U0C_LITE.SchLib` | Altium Designer 原理图符号库 |
-| `HDK/Assembly-Drawing/` | 装配位号图（Assembly-Top / Assembly-Bottom） |
-| `HDK/Mechanical/` | 机械尺寸图 |
-| `SDK/Examples/` | 官方例程库（已适配 U0C_LITE，28 个工程） |
-| `SDK/LED/` | 独立工程：LED 参考工程 |
-| `SDK/SPI_LCD_1.47inch/` | 独立工程：1.47 寸 SPI LCD（ST7789） |
-| `SDK/SPI_FLASH/` | 独立工程：SPI Flash 读写（W25Q + SFUD 驱动，SPI2） |
-| `STM32_CubeMX_Keil_快速上手.md` | CubeMX/Keil 快速上手文档 |
-| `README.md` | 本说明文档（简体中文） |
-| `README_EN.md` | 英文说明文档 |
+| `SDK/` | 软件开发套件（Software Development Kit） |
+| `SDK/Examples/` | 外设驱动例程（16 个外设分类，28 个独立外设驱动例程） |
+| `SDK/Applications/` | 独立应用（LED / SPI_FLASH / SPI_LCD_1.47inch） |
+| `SDK/hello_world/` | USART1 串口收发（printf 重定向 + 中断回显 + RGB LED 心跳） |
+| `HDK/` | 硬件开发套件（原理图 / 引脚映射 / Altium 库） |
+| `HDK/U0C_LITE-PinMap.md` | 板级引脚定义 |
+| `README.md` / `README_EN.md` | 本说明文档（中文 / 英文） |
 
-## 四、Examples 例程库（共 28 个）
+## 四、Examples 例程库（16 类 / 共 28 个独立外设驱动例程）
 
 | 分类 | 例程名称 |
 |------|----------|
@@ -60,7 +56,7 @@
 | ADC | ADC_SingleConversion_TriggerTimer_DMA |
 | COMP | COMP_CompareGpioVsVrefInt_IT |
 | COMP | COMP_CompareGpioVsVrefInt_OutputGpio |
-| CORTEXM | CORTEXM_SysTick |
+| CORTEX | CORTEXM_SysTick |
 | CRC | CRC_Example |
 | DAC | DAC_SignalsGeneration |
 | DMA | DMA_FLASHToRAM |
@@ -85,4 +81,15 @@
 | UART | UART_AutoBaudrate_Detection |
 | UART | UART_HyperTerminal_IT |
 
-> 分类统计：ADC(2)、COMP(2)、CORTEXM(1)、CRC(1)、DAC(1)、DMA(1)、FLASH(1)、GPIO(2)、I2C(1)、IWDG(1)、PWR(3)、RCC(2)、RNG(1)、RTC(1)、TIM(4)、UART(4)
+> 分类统计：ADC(2)、COMP(2)、CORTEX(1)、CRC(1)、DAC(1)、DMA(1)、FLASH(1)、GPIO(2)、I2C(1)、IWDG(1)、PWR(3)、RCC(2)、RNG(1)、RTC(1)、TIM(4)、UART(4)
+
+## 五、独立工程（共 4 个）
+
+| 工程 | 说明 | 工程数 |
+|------|------|:---:|
+| `SDK/hello_world/` | USART1 串口收发（printf 重定向 + 中断回显 + RGB LED 心跳） | 1 |
+| `SDK/Applications/LED/` | 独立工程：LED 参考工程 | 1 |
+| `SDK/Applications/SPI_FLASH/` | 独立工程：SPI Flash 读写（W25Q + SFUD 驱动，SPI2） | 1 |
+| `SDK/Applications/SPI_LCD_1.47inch/` | 独立工程：1.47 寸 SPI LCD（ST7789） | 1 |
+
+> 工程总数：Examples **28** 个 + 独立工程 **4** 个 = **32** 个
